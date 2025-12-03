@@ -1,0 +1,343 @@
+.task1-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.task-description {
+  color: #666;
+  margin-bottom: 32px;
+  font-size: 16px;
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 32px;
+  text-align: center;
+}
+
+.loading-container p {
+  color: #666;
+  font-size: 18px;
+}
+
+.error-container {
+  background: #ffe1cd;
+  padding: 1rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  border-left: 4px solid #ff4107;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 64px 32px;
+  color: #999;
+  font-size: 18px;
+}
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+  gap: 32px;
+  margin-top: 16px;
+}
+
+.chart-card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.chart-header {
+  background: #667eea;
+  color: white;
+  padding: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chart-name {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.chart-id {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.chart-body {
+  padding: 24px;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.info-section {
+  margin-bottom: 24px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 15px;
+}
+
+.info-label {
+  color: #666;
+  font-weight: 500;
+}
+
+.info-value {
+  color: #333;
+  font-weight: 400;
+}
+
+.signs-section {
+  margin-bottom: 24px;
+}
+
+.signs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.sign-item {
+  background: #f8f9fa;
+  padding: 12px;
+  border-radius: 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sign-item.sun-sign {
+  background: #ffc107;
+}
+
+.sign-item.moon-sign {
+  background: #252420;
+  color: white;
+}
+
+.sign-item.rising-sign {
+  background: #ca5555;
+  color: white;
+}
+
+.sign-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.sign-value {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.planets-section {
+  margin-bottom: 0;
+}
+
+.planets-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.planet-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  transition: background 0.2s ease;
+}
+
+.planet-item:hover {
+  background: #e9ecef;
+}
+
+.planet-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.planet-name {
+  font-weight: 600;
+  font-size: 15px;
+  text-transform: capitalize;
+}
+
+.planet-sign {
+  font-size: 14px;
+  color: gray;
+}
+
+.planet-degree {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.pagination-info {
+  margin-bottom: 24px;
+  text-align: center;
+  color: #666;
+  font-size: 15px;
+}
+
+.pagination-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 48px;
+  padding: 24px 0;
+  flex-wrap: wrap;
+}
+
+.pagination-button {
+  padding: 12px 24px;
+  background: white;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #667eea;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.pagination-button:disabled,
+.pagination-button.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.pagination-numbers {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.pagination-number {
+  min-width: 40px;
+  height: 40px;
+  padding: 8px;
+  background: white;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+}
+
+.pagination-number.active {
+  background: #667eea;
+  color: white;
+  font-weight: 600;
+}
+
+.pagination-number:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.pagination-ellipsis {
+  padding: 0 8px;
+  color: #999;
+  font-size: 16px;
+}
+
+@media (max-width: 768px) {
+  .charts-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .signs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .task1-container {
+    padding: 0 8px;
+  }
+
+  .pagination-controls {
+    gap: 4px;
+  }
+
+  .pagination-button {
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+
+  .pagination-number {
+    min-width: 36px;
+    height: 36px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .chart-body {
+    padding: 16px;
+  }
+
+  .chart-name {
+    font-size: 20px;
+  }
+
+  .pagination-controls {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .pagination-numbers {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .pagination-button {
+    width: 100%;
+    max-width: 200px;
+  }
+}

@@ -1,0 +1,171 @@
+<div class="task2-container">
+  <h2>Task 2: Birth Chart Calculator</h2>
+  <p class="task-description">
+    Create a form to calculate and display birth chart information.
+    Implement the component according to the requirements in the code comments.
+  </p>
+  
+  <div class="form-section">
+    <form [formGroup]="chartForm" (ngSubmit)="onSubmit()" class="chart-form">
+      <div class="form-group">
+        <label for="birthDate" class="form-label">
+          Birth Date <span class="required">*</span>
+        </label>
+        <input
+          id="birthDate"
+          type="date"
+          formControlName="birthDate"
+          class="form-input"
+          [class.error]="isFieldInvalid('birthDate')"
+          [max]="maxDate"
+        />
+        <div *ngIf="isFieldInvalid('birthDate')" class="error-message">
+          <span *ngIf="chartForm.get('birthDate')?.errors?.['required']">
+            Birth date is required
+          </span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="birthTime" class="form-label">
+          Birth Time <span class="required">*</span>
+        </label>
+        <input
+          id="birthTime"
+          type="time"
+          formControlName="birthTime"
+          class="form-input"
+          [class.error]="isFieldInvalid('birthTime')"
+        />
+        <div *ngIf="isFieldInvalid('birthTime')" class="error-message">
+          <span *ngIf="chartForm.get('birthTime')?.errors?.['required']">
+            Birth time is required
+          </span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="birthLocation" class="form-label">
+          Birth Location <span class="required">*</span>
+        </label>
+        <input
+          id="birthLocation"
+          type="text"
+          formControlName="birthLocation"
+          class="form-input"
+          [class.error]="isFieldInvalid('birthLocation')"
+          placeholder="e.g., New York, NY"
+        />
+        <div *ngIf="isFieldInvalid('birthLocation')" class="error-message">
+          <span *ngIf="chartForm.get('birthLocation')?.errors?.['required']">
+            Birth location is required
+          </span>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button
+          type="submit"
+          class="submit-button"
+          [disabled]="chartForm.invalid || loading"
+        >
+          <span *ngIf="!loading">Calculate Chart</span>
+          <span *ngIf="loading" class="button-loading">
+            <span class="button-spinner"></span>
+            Calculating...
+          </span>
+        </button>
+        <button
+          type="button"
+          class="reset-button"
+          (click)="resetForm()"
+          [disabled]="loading"
+        >
+          Reset
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div *ngIf="loading" class="loading-overlay">
+    <div class="loading-content">
+      <p>Calculating your birth chart...</p>
+    </div>
+  </div>
+
+  <div *ngIf="error && !loading" class="error-container">
+    <p>Error: {{ error }}</p>
+  </div>
+
+  <div *ngIf="chartResult && !loading && !error" class="result-section">
+    <div class="result-header">
+      <h3>Your Birth Chart</h3>
+      <button (click)="clearResult()" class="close-button" aria-label="Close result">X</button>
+    </div>
+    
+    <div class="result-card">
+      <div class="result-info-section">
+        <h4 class="result-section-title">Birth Information</h4>
+        <div class="result-info-grid">
+          <div class="result-info-item">
+            <span class="result-label">Name:</span>
+            <span class="result-value">{{ chartResult.name }}</span>
+          </div>
+          <div class="result-info-item">
+            <span class="result-label">Date:</span>
+            <span class="result-value">{{ formatDate(chartResult.birthDate) }}</span>
+          </div>
+          <div class="result-info-item">
+            <span class="result-label">Time:</span>
+            <span class="result-value">{{ chartResult.birthTime }}</span>
+          </div>
+          <div class="result-info-item">
+            <span class="result-label">Location:</span>
+            <span class="result-value">{{ chartResult.birthLocation }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-signs-section">
+        <h4 class="result-section-title">Signs</h4>
+        <div class="result-signs-grid">
+          <div class="result-sign-item sun-sign">
+            <div class="result-sign-icon">🌞</div>
+            <div class="result-sign-content">
+              <span class="result-sign-label">Sun</span>
+              <span class="result-sign-value">{{ chartResult.sunSign }}</span>
+            </div>
+          </div>
+          <div class="result-sign-item moon-sign">
+            <div class="result-sign-icon">🌙</div>
+            <div class="result-sign-content">
+              <span class="result-sign-label">Moon</span>
+              <span class="result-sign-value">{{ chartResult.moonSign }}</span>
+            </div>
+          </div>
+          <div class="result-sign-item rising-sign">
+            <div class="result-sign-icon">🌟</div>
+            <div class="result-sign-content">
+              <span class="result-sign-label">Rising</span>
+              <span class="result-sign-value">{{ chartResult.risingSign }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-planets-section">
+        <h4 class="result-section-title">Planets</h4>
+        <div class="result-planets-list">
+          <div class="result-planet-item" *ngFor="let planet of getPlanetsArray(chartResult)">
+            <div class="result-planet-info">
+              <span class="result-planet-name">{{ planet.name }}</span>
+              <span class="result-planet-sign">{{ planet.sign }}</span>
+            </div>
+            <span class="result-planet-degree">{{ planet.degree }}°</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
